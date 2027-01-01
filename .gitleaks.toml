@@ -1,0 +1,8 @@
+# Gitleaks config: the default rules plus known false positives.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Time zone examples in docs, e.g. API_TZ=<Region>/<City>"
+regexTarget = "match"
+regexes = ['''API_TZ=[A-Za-z_]+/[A-Za-z_]+''']
