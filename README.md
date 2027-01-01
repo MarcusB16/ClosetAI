@@ -20,10 +20,28 @@ In Development the database (`closet.db`) is created and seeded from `Infrastruc
 
 ```
 cp .env.example .env
+```
+
+Open `.env` and set `MSSQL_SA_PASSWORD` to your own local password. It is blank in the example, and `docker compose` won't start without it. Use at least 8 characters with an uppercase letter, a lowercase letter, a digit and a symbol, and no `;`. Never commit `.env`. Then start the stack:
+
+```
 docker compose up --build
 ```
 
 The API is on http://localhost:5080 (`API_PORT` in `.env`). SQL Server runs as `linux/amd64`, so it is emulated on Apple Silicon.
+
+Any password previously committed to this repo stays in its git history. Treat it as public and don't reuse it anywhere.
+
+#### SQL Server design-time connection string
+
+`dotnet ef` commands that use `SqlServerClosetDbContext` need a connection string. It is read from the `ConnectionStrings__Closet` environment variable first, then from user-secrets. From the repo root, use one of:
+
+```
+export ConnectionStrings__Closet="<your local connection string>"
+dotnet user-secrets set "ConnectionStrings:Closet" "<your local connection string>" --project backend/src
+```
+
+The API reads the same setting when it runs in Development, so while it is set, running locally with SQLite will fail. Before going back to SQLite, `unset ConnectionStrings__Closet` or run `dotnet user-secrets remove "ConnectionStrings:Closet" --project backend/src`.
 
 ### On a home server (production)
 

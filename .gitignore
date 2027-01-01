@@ -1,5 +1,12 @@
+# Local environment files, in any folder; only the examples are tracked
 .env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
 
 # Local planning docs
 docs/*
 !docs/home-server.md
+!docs/api-contract.md
