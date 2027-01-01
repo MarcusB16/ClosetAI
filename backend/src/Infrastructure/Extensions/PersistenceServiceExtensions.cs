@@ -36,6 +36,7 @@ public static class PersistenceServiceExtensions
         services.AddScoped<IUserStateRepository, UserStateRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<DemoDataSeeder>();
+        services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database");
         return services;
     }
 

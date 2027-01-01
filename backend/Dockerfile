@@ -10,7 +10,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 ENV ASPNETCORE_URLS=http://+:8080 \
     Media__Folder=/app/media
-RUN mkdir -p /app/media && chown $APP_UID:$APP_UID /app/media
+RUN mkdir -p /app/media /data && chown $APP_UID:$APP_UID /app/media /data
 COPY --from=build /app/publish .
 USER $APP_UID
 EXPOSE 8080

@@ -1,0 +1,42 @@
+# Home server setup. See docs/home-server.md.
+# The project name keeps containers and volumes separate from the dev docker-compose.yml.
+name: closetai-prod
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Database__Provider: Sqlite
+      Database__MigrateOnStartup: "true"
+      ConnectionStrings__Closet: Data Source=/data/closet.db
+      Media__Folder: /app/media
+      Anthropic__ApiKey: ${ANTHROPIC_API_KEY:-}
+      # Decides when "today" starts, for example America/Chicago.
+      TZ: ${API_TZ:-UTC}
+    ports:
+      - "${API_PORT:-5080}:8080"
+    volumes:
+      - closet-data:/data
+      - closet-media:/app/media
+    healthcheck:
+      # The runtime image has no curl or wget, so use bash's built-in /dev/tcp.
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/8080 &&
+          printf 'GET /health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          grep -q '^HTTP/1.1 200' <&3
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  closet-data:
+  closet-media:

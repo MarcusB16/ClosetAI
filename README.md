@@ -25,6 +25,10 @@ docker compose up --build
 
 The API is on http://localhost:5080 (`API_PORT` in `.env`). SQL Server runs as `linux/amd64`, so it is emulated on Apple Silicon.
 
+### On a home server (production)
+
+`docker-compose.prod.yml` runs the API with SQLite for devices on the home network. See [docs/home-server.md](docs/home-server.md).
+
 ### Claude
 
 Without an API key the backend uses a deterministic rules stylist and a fake photo tagger. To use Claude (`claude-sonnet-5-5`), provide a key through user-secrets or the environment, never `appsettings.json`:
