@@ -8,4 +8,5 @@
 
 # Local planning docs
 docs/*
+!docs/home-server.md
 !docs/api-contract.md

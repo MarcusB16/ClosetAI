@@ -43,6 +43,10 @@ dotnet user-secrets set "ConnectionStrings:Closet" "<your local connection strin
 
 The API reads the same setting when it runs in Development, so while it is set, running locally with SQLite will fail. Before going back to SQLite, `unset ConnectionStrings__Closet` or run `dotnet user-secrets remove "ConnectionStrings:Closet" --project backend/src`.
 
+### On a home server (production)
+
+`docker-compose.prod.yml` runs the API with SQLite for devices on the home network. See [docs/home-server.md](docs/home-server.md).
+
 ### Claude
 
 Without an API key the backend uses a deterministic rules stylist and a fake photo tagger. To use Claude (`claude-sonnet-5-5`), provide a key through user-secrets or the environment, never `appsettings.json`:

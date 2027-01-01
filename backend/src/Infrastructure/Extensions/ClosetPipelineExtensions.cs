@@ -27,6 +27,7 @@ public static class ClosetPipelineExtensions
             });
         }
 
+        app.MapHealthChecks("/health");
         app.MapControllers();
         return app;
     }

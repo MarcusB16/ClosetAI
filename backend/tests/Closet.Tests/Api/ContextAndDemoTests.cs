@@ -42,14 +42,21 @@ public class ContextAndDemoTests(ApiFactory factory) : ApiTestBase(factory)
     }
 
     [Fact]
-    public async Task Reset_is_not_available_outside_development()
+    public async Task Reset_is_not_available_in_production_and_leaves_data_unchanged()
     {
         using var production = new ApiFactory { EnvironmentName = "Production" };
+        var client = production.CreateClient();
+        await client.PostJsonAsync("/api/items", Fixtures.NewItem("Extra tee"));
+        await client.PatchJsonAsync("/api/profile", new { onboarded = true });
+        var itemsBefore = await client.GetStringAsync("/api/items");
 
-        var response = await production.CreateClient().PostAsync("/api/demo/reset", null);
+        var response = await client.PostAsync("/api/demo/reset", null);
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        Assert.Contains("Extra tee", itemsBefore);
+        Assert.Equal(itemsBefore, await client.GetStringAsync("/api/items"));
+        Assert.True((await client.GetJsonAsync<Profile>("/api/profile")).Onboarded);
     }
 
     [Fact]
