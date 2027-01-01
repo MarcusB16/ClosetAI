@@ -1,4 +1,5 @@
 .env
 
 # Local planning docs
-docs/
+docs/*
+!docs/api-contract.md
