@@ -1,0 +1,3 @@
+# Known Gitleaks false positives, one per line as commit:file:rule:line.
+# The time zone example in the PR #6 home-server doc, not a secret.
+850cc9a5d38c6d11b51d4bd5b2275053bd624559:docs/home-server.md:generic-api-key:36

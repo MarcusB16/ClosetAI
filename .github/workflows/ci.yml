@@ -70,4 +70,6 @@ jobs:
           tar -xzf "$tarball" gitleaks
           echo "$dir" >> "$GITHUB_PATH"
       - name: Scan git history
-        run: gitleaks git . --redact --no-banner --exit-code 1
+        # Scan only the checked-out commit's history, not every branch, so one
+        # open PR can't fail the check for main or for other PRs.
+        run: gitleaks git . --log-opts="HEAD" --redact --no-banner --exit-code 1
