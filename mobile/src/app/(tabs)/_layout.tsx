@@ -17,7 +17,7 @@ const TABS: { name: string; label: string; icon: IconName }[] = [
   { name: 'outfits', label: 'Outfits', icon: 'stack' },
 ];
 
-function TabBar({ state, navigation }: TabBarProps) {
+function TabBar({ state, navigateToTab }: TabBarProps) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const current = state.routes[state.index]?.name;
@@ -31,10 +31,11 @@ function TabBar({ state, navigation }: TabBarProps) {
             </Pressable>
           );
         }
+        const route = state.routes.find(r => r.name === tab.name);
         const active = current === tab.name;
         const color = active ? t.ink : t.ink2;
         return (
-          <Pressable key={tab.name} onPress={() => navigation.navigate(tab.name)} accessibilityRole="tab"
+          <Pressable key={tab.name} onPress={() => route && navigateToTab(route.key)} accessibilityRole="tab"
             accessibilityState={{ selected: active }} accessibilityLabel={tab.label} style={styles.item}>
             <Icon name={tab.icon} color={color} size={22} />
             <Text style={[styles.label, { color }]}>{tab.label}</Text>

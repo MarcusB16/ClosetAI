@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import {
   ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
-  type PressableProps, type ScrollViewProps, type TextInputProps, type TextProps, type ViewStyle,
+  type PressableProps, type ScrollViewProps, type TextInputInstance, type TextInputProps, type TextProps, type ViewStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -119,7 +119,7 @@ export function HScroll({ children, gap = 10 }: { children: React.ReactNode; gap
   );
 }
 
-export const PillInput = forwardRef<TextInput, TextInputProps & { onSubmit: () => void; underline?: boolean }>(
+export const PillInput = forwardRef<TextInputInstance, TextInputProps & { onSubmit: () => void; underline?: boolean }>(
   function PillInput({ onSubmit, underline, style, ...rest }, ref) {
     const t = useTheme();
     return (
